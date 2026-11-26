@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: campus-courtyard
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: node --test test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
