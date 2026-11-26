@@ -50,6 +50,5 @@ const server=http.createServer(async(req,res)=>{try{
  res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg'})[ext]||'application/octet-stream');res.end(data);
  }catch(e){res.writeHead(e.code==='ENOENT'?404:400);res.end('请求失败')}});
 function snapshot(){return [...players.values()].map(({token,seen,moved,...p})=>p)}
-setInterval(()=>{const now=Date.now();for(const [id,p]of players)if(now-p.seen>15000){players.delete(id);streams.get(id)?.end();streams.delete(id)}broadcast('players',snapshot())},100);
+setInterval(()=>{const now=Date.now();for(const [id,p]of players)if(now-p.seen>15000&&!streams.has(id)){players.delete(id);streams.get(id)?.end();streams.delete(id)}broadcast('players',snapshot())},100);
 server.listen(port,'0.0.0.0',()=>console.log(`校园四柱广场已启动：http://localhost:${port}\n同一局域网可使用本机 IP 和端口 ${port} 进入。`));
-
